@@ -1,0 +1,78 @@
+<html>
+<head>
+<title>Principal.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Principal.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">br</span><span class="s2">.</span><span class="s1">com</span><span class="s2">.</span><span class="s1">luiz</span><span class="s2">.</span><span class="s1">screenmatch</span><span class="s2">.</span><span class="s1">calculos</span><span class="s2">.</span><span class="s1">CalculadoraDeTempo</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">br</span><span class="s2">.</span><span class="s1">com</span><span class="s2">.</span><span class="s1">luiz</span><span class="s2">.</span><span class="s1">screenmatch</span><span class="s2">.</span><span class="s1">calculos</span><span class="s2">.</span><span class="s1">FiltroRecomendacao</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">br</span><span class="s2">.</span><span class="s1">com</span><span class="s2">.</span><span class="s1">luiz</span><span class="s2">.</span><span class="s1">screenmatch</span><span class="s2">.</span><span class="s1">modelos</span><span class="s2">.</span><span class="s1">Episodio</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">br</span><span class="s2">.</span><span class="s1">com</span><span class="s2">.</span><span class="s1">luiz</span><span class="s2">.</span><span class="s1">screenmatch</span><span class="s2">.</span><span class="s1">modelos</span><span class="s2">.</span><span class="s1">Filme</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">br</span><span class="s2">.</span><span class="s1">com</span><span class="s2">.</span><span class="s1">luiz</span><span class="s2">.</span><span class="s1">screenmatch</span><span class="s2">.</span><span class="s1">modelos</span><span class="s2">.</span><span class="s1">Serie</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Principal </span><span class="s2">{</span>
+    <span class="s0">public static void </span><span class="s1">main</span><span class="s2">(</span><span class="s1">String</span><span class="s2">[] </span><span class="s1">args</span><span class="s2">) {</span>
+        <span class="s1">Filme meuFilme </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Filme</span><span class="s2">();</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">setNome</span><span class="s2">(</span><span class="s3">&quot;O poderoso chefao&quot;</span><span class="s2">);</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">setAnoDeLancamento</span><span class="s2">(</span><span class="s4">1970</span><span class="s2">);</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">setDuracaoEmMinutos</span><span class="s2">(</span><span class="s4">180</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Duração do filme : &quot; </span><span class="s2">+ </span><span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">getDuracaoEmMinutos</span><span class="s2">());</span>
+
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">exibeFichaTecnica</span><span class="s2">();</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">avalia</span><span class="s2">(</span><span class="s4">8</span><span class="s2">);</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">avalia</span><span class="s2">(</span><span class="s4">8</span><span class="s2">);</span>
+        <span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">avalia</span><span class="s2">(</span><span class="s4">9</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Total de avaliações: &quot; </span><span class="s2">+ </span><span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">getTotalDeAvaliacoes</span><span class="s2">());</span>
+       <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">obterMedia</span><span class="s2">());</span>
+<span class="s5">//Serie</span>
+       <span class="s1">Serie lost </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Serie</span><span class="s2">();</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">setNome</span><span class="s2">(</span><span class="s3">&quot;Lost&quot;</span><span class="s2">);</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">setAnoDeLancamento</span><span class="s2">(</span><span class="s4">2000</span><span class="s2">);</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">exibeFichaTecnica</span><span class="s2">();</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">setTemporadas</span><span class="s2">(</span><span class="s4">10</span><span class="s2">);</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">setEpisodiosPorTemporada</span><span class="s2">(</span><span class="s4">10</span><span class="s2">);</span>
+       <span class="s1">lost</span><span class="s2">.</span><span class="s1">setMinutosPorEpisodio</span><span class="s2">(</span><span class="s4">50</span><span class="s2">);</span>
+       <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Duração para maratonar lost:&quot; </span><span class="s2">+ </span><span class="s1">lost</span><span class="s2">.</span><span class="s1">getDuracaoEmMinutos</span><span class="s2">() + </span><span class="s3">&quot; minutos&quot;</span><span class="s2">);</span>
+<span class="s5">//Outro Filme</span>
+       <span class="s1">Filme outroFilme </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Filme</span><span class="s2">();</span>
+        <span class="s1">outroFilme</span><span class="s2">.</span><span class="s1">setNome</span><span class="s2">(</span><span class="s3">&quot;Avatar&quot;</span><span class="s2">);</span>
+        <span class="s1">outroFilme</span><span class="s2">.</span><span class="s1">setAnoDeLancamento</span><span class="s2">(</span><span class="s4">2023</span><span class="s2">);</span>
+        <span class="s1">outroFilme</span><span class="s2">.</span><span class="s1">setDuracaoEmMinutos</span><span class="s2">(</span><span class="s4">200</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Duração do filme : &quot; </span><span class="s2">+ </span><span class="s1">meuFilme</span><span class="s2">.</span><span class="s1">getDuracaoEmMinutos</span><span class="s2">());</span>
+<span class="s5">//Calculadora</span>
+        <span class="s1">CalculadoraDeTempo calculadora </span><span class="s2">= </span><span class="s0">new </span><span class="s1">CalculadoraDeTempo</span><span class="s2">();</span>
+        <span class="s1">calculadora</span><span class="s2">.</span><span class="s1">inclui</span><span class="s2">(</span><span class="s1">meuFilme</span><span class="s2">);</span>
+        <span class="s1">calculadora</span><span class="s2">.</span><span class="s1">inclui</span><span class="s2">(</span><span class="s1">outroFilme</span><span class="s2">);</span>
+        <span class="s1">calculadora</span><span class="s2">.</span><span class="s1">inclui</span><span class="s2">(</span><span class="s1">lost</span><span class="s2">);</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s1">calculadora</span><span class="s2">.</span><span class="s1">getTempoTotal</span><span class="s2">());</span>
+
+        <span class="s5">//Filtro</span>
+        <span class="s1">FiltroRecomendacao filtro  </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FiltroRecomendacao</span><span class="s2">();</span>
+        <span class="s1">filtro</span><span class="s2">.</span><span class="s1">filtra</span><span class="s2">(</span><span class="s1">meuFilme</span><span class="s2">);</span>
+        <span class="s1">Episodio episodio </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Episodio</span><span class="s2">();</span>
+        <span class="s1">episodio</span><span class="s2">.</span><span class="s1">setNumero</span><span class="s2">(</span><span class="s4">1</span><span class="s2">);</span>
+        <span class="s1">episodio</span><span class="s2">.</span><span class="s1">setTotalVisualizacoes</span><span class="s2">(</span><span class="s4">300</span><span class="s2">);</span>
+        <span class="s1">filtro</span><span class="s2">.</span><span class="s1">filtra</span><span class="s2">(</span><span class="s1">episodio</span><span class="s2">);</span>
+
+
+
+        <span class="s2">}</span>
+
+    <span class="s2">}</span>
+
+</pre>
+</body>
+</html>
